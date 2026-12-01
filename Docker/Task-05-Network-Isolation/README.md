@@ -4,9 +4,9 @@
 
 The objective of this task is to create two separate Docker bridge networks and deploy an Nginx container in each network.
 
-The Nginx containers are isolated from each other because they are connected to different bridge networks.
+The two Nginx containers are connected to different bridge networks, demonstrating how Docker provides network isolation between containers.
 
-This demonstrates Docker network isolation, container connectivity, network inspection, and publishing container ports to the host machine.
+This task covers Docker bridge networking, container isolation, network inspection, and exposing container services through host ports.
 
 ## 2. Technologies Used
 
@@ -28,90 +28,123 @@ Task-05-Network-Isolation/
     ├── 04-network-isolation.png
     ├── 05-network-inspection.png
     └── 06-nginx-accessibility.png
+```
 
-
-## 4. Create Two Separate Bridge Networks
+## 4. Create Docker Bridge Networks
 
 Create the first bridge network:
 
-    docker network create --driver bridge network-1
+```bash
+docker network create --driver bridge network-1
+```
 
 Create the second bridge network:
 
-    docker network create --driver bridge network-2
+```bash
+docker network create --driver bridge network-2
+```
 
 Verify the networks:
 
-    docker network ls
+```bash
+docker network ls
+```
 
-The two networks are independent Docker bridge networks.
+Two independent user-defined bridge networks are created:
+
+- `network-1`
+- `network-2`
 
 ## 5. Run the First Nginx Container
 
-Start an Nginx container connected to network-1:
+Start the first Nginx container and connect it to `network-1`:
 
-    docker run -d \
-      --network network-1 \
-      -p 8081:80 \
-      --name nginx-container-1 \
-      nginx:latest
+```bash
+docker run -d \
+  --network network-1 \
+  -p 8081:80 \
+  --name nginx-container-1 \
+  nginx:latest
+```
 
-The container is connected only to network-1.
+The container is connected to `network-1`.
 
-Port 8081 on the host machine is mapped to port 80 inside the container.
+Port mapping:
+
+- Host port: 8081
+- Container port: 80
 
 ## 6. Run the Second Nginx Container
 
-Start another Nginx container connected to network-2:
+Start the second Nginx container and connect it to `network-2`:
 
-    docker run -d \
-      --network network-2 \
-      -p 8082:80 \
-      --name nginx-container-2 \
-      nginx:latest
+```bash
+docker run -d \
+  --network network-2 \
+  -p 8082:80 \
+  --name nginx-container-2 \
+  nginx:latest
+```
 
-The second container is connected only to network-2.
+The container is connected to `network-2`.
 
-Port 8082 on the host machine is mapped to port 80 inside the container.
+Port mapping:
+
+- Host port: 8082
+- Container port: 80
 
 ## 7. Verify Running Containers
 
-Check the running containers:
+List the running Docker containers:
 
-    docker ps
+```bash
+docker ps
+```
 
-The output confirms that both Nginx containers are running and their host ports are mapped correctly.
+The output confirms that both Nginx containers are running with their respective port mappings.
 
 ## 8. Test Network Isolation
 
-Attempt to reach the second Nginx container from network-1 using a temporary BusyBox container:
+To verify network isolation, use a temporary BusyBox container connected to `network-1` and attempt to reach `nginx-container-2`.
 
-    docker run --rm \
-      --network network-1 \
-      busybox:1.36 \
-      ping -c 3 nginx-container-2
+Execute:
 
-Expected result:
+```bash
+docker run --rm \
+  --network network-1 \
+  busybox:1.36 \
+  ping -c 3 nginx-container-2
+```
 
-    ping: bad address 'nginx-container-2'
+Expected output:
 
-The hostname cannot be resolved because nginx-container-2 is connected to a different bridge network.
+```text
+ping: bad address 'nginx-container-2'
+```
 
-This demonstrates that containers on separate user-defined bridge networks are isolated from each other unless they are explicitly connected to a shared network.
+The hostname cannot be resolved because `nginx-container-2` belongs to a different user-defined bridge network.
 
-## 9. Inspect Both Networks
+This demonstrates that containers on separate user-defined bridge networks cannot communicate through Docker's automatic container-name resolution unless they share a network.
+
+The temporary BusyBox container is automatically removed after the command finishes.
+
+## 9. Inspect Docker Networks
 
 Inspect the first network:
 
-    docker network inspect network-1
+```bash
+docker network inspect network-1
+```
 
-The inspection confirms that nginx-container-1 is connected to network-1.
+The output confirms that `nginx-container-1` is connected to `network-1`.
 
 Inspect the second network:
 
-    docker network inspect network-2
+```bash
+docker network inspect network-2
+```
 
-The inspection confirms that nginx-container-2 is connected to network-2.
+The output confirms that `nginx-container-2` is connected to `network-2`.
 
 Each network contains only its respective Nginx container.
 
@@ -119,41 +152,45 @@ Each network contains only its respective Nginx container.
 
 Access the first Nginx service:
 
-    curl http://localhost:8081
+```bash
+curl http://localhost:8081
+```
 
 Access the second Nginx service:
 
-    curl http://localhost:8082
+```bash
+curl http://localhost:8082
+```
 
 Both commands return the default Nginx welcome page.
 
-The services are accessible from the host machine through their published ports even though the containers are isolated from each other at the Docker network level.
+The services are accessible from the host machine through their published ports, even though the containers belong to separate Docker networks.
 
 ## 11. Screenshots and Verification
 
-The screenshots/ directory contains evidence of the implementation:
+The `screenshots/` directory contains evidence of the implementation.
 
 | Screenshot | Description |
 |---|---|
-| 01-bridge-networks.png | Creation and listing of both bridge networks |
+| 01-bridge-networks.png | Creation and listing of both Docker bridge networks |
 | 02-nginx-container-1.png | First Nginx container running in network-1 |
 | 03-nginx-container-2.png | Second Nginx container running in network-2 |
 | 04-network-isolation.png | Failed ping attempt across separate networks |
-| 05-network-inspection.png | Inspection showing separate network membership |
+| 05-network-inspection.png | Network inspection showing separate container membership |
 | 06-nginx-accessibility.png | Successful access to both Nginx services |
 
 ## 12. Result
 
-Successfully created two separate Docker bridge networks and deployed an Nginx container in each network.
+Successfully created two independent Docker bridge networks and deployed an Nginx container in each network.
 
-Verified that:
+The following were verified:
 
-- Two bridge networks named network-1 and network-2 were created.
-- nginx-container-1 is connected to network-1.
-- nginx-container-2 is connected to network-2.
-- The containers cannot resolve each other's hostnames across the separate networks.
-- Each network contains only its respective Nginx container.
-- The first Nginx service is accessible through http://localhost:8081.
-- The second Nginx service is accessible through http://localhost:8082.
+- Created two user-defined bridge networks named `network-1` and `network-2`.
+- Deployed `nginx-container-1` in `network-1`.
+- Deployed `nginx-container-2` in `network-2`.
+- Verified that cross-network hostname resolution fails.
+- Confirmed that each network contains only its respective Nginx container.
+- Accessed the first Nginx service through `http://localhost:8081`.
+- Accessed the second Nginx service through `http://localhost:8082`.
 
 Docker Task 5 completed successfully.
