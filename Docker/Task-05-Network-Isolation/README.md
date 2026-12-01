@@ -18,6 +18,7 @@ This demonstrates Docker network isolation, container connectivity, network insp
 
 ## 3. Project Structure
 
+```text
 Task-05-Network-Isolation/
 ├── README.md
 └── screenshots/
@@ -27,6 +28,7 @@ Task-05-Network-Isolation/
     ├── 04-network-isolation.png
     ├── 05-network-inspection.png
     └── 06-nginx-accessibility.png
+
 
 ## 4. Create Two Separate Bridge Networks
 
