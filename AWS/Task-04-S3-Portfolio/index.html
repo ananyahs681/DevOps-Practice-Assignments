@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya H S | Developer Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 8%;
+            background: #111827;
+            border-bottom: 1px solid #334155;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 100px 8%;
+            text-align: center;
+            background: linear-gradient(
+                135deg, #0f172a, #1e1b4b, #172554
+            );
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            color: #ffffff;
+        }
+
+        .hero h2 {
+            color: #38bdf8;
+            font-size: 24px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 20px auto;
+            color: #cbd5e1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid #38bdf8;
+            border-radius: 30px;
+            color: #38bdf8;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #7dd3fc;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #f8fafc;
+            margin-bottom: 25px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #334155;
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin: 5px 3px;
+            font-size: 14px;
+        }
+
+        .deployment {
+            text-align: center;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .deployment h3 {
+            color: #4ade80;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #111827;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>AH.</h2>
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="badge">
+            Software Development | Cloud | DevOps
+        </span>
+
+        <h1>Ananya H S</h1>
+
+        <h2>Full Stack Software Developer</h2>
+
+        <p>
+            Passionate about building scalable applications,
+            exploring cloud infrastructure, automating deployments,
+            and delivering reliable software solutions.
+        </p>
+
+        <a class="btn" href="#projects">Explore My Projects</a>
+
+        <a class="btn"
+           href="https://github.com/ananyahs681"
+           target="_blank" rel="noopener noreferrer">
+            GitHub Profile
+        </a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <p>
+            I am a Full Stack Software Developer with over three
+            years of professional software development experience.
+            My technical background includes .NET, C#, Python,
+            REST APIs, JavaScript, and relational databases.
+        </p>
+
+        <br>
+
+        <p>
+            I am expanding my expertise in AWS Cloud, Linux,
+            containerization, infrastructure automation, and DevOps
+            through practical deployment projects and hands-on
+            learning.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Programming</h3>
+                <span class="skill">C#</span>
+                <span class="skill">Python</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">SQL</span>
+                <span class="skill">Bash</span>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <span class="skill">ASP.NET Core</span>
+                <span class="skill">Web API</span>
+                <span class="skill">Flask</span>
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">Bootstrap</span>
+            </div>
+
+            <div class="card">
+                <h3>Cloud &amp; DevOps</h3>
+                <span class="skill">AWS EC2</span>
+                <span class="skill">Amazon S3</span>
+                <span class="skill">IAM</span>
+                <span class="skill">VPC</span>
+                <span class="skill">Docker</span>
+                <span class="skill">Linux</span>
+                <span class="skill">Git</span>
+            </div>
+
+            <div class="card">
+                <h3>Databases</h3>
+                <span class="skill">PostgreSQL</span>
+                <span class="skill">SQL Server</span>
+                <span class="skill">MongoDB</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>TravelMemory AWS Deployment</h3>
+                <p>
+                    MERN stack cloud deployment project involving
+                    AWS EC2, Nginx, Application Load Balancers,
+                    and MongoDB Atlas.
+                </p>
+                <a href="https://github.com/ananyahs681/TravelMemory-AWS-Deployment"
+                   target="_blank" rel="noopener noreferrer">
+                    View Repository &rarr;
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Microservices Containerization</h3>
+                <p>
+                    Hands-on microservices containerization
+                    assignment focused on Docker and
+                    container-based application deployment.
+                </p>
+                <a href="https://github.com/ananyahs681/Microservices-Task"
+                   target="_blank" rel="noopener noreferrer">
+                    View Repository &rarr;
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Flask Voting Application</h3>
+                <p>
+                    Python Flask web application with Docker
+                    containerization and application health
+                    endpoint implementation.
+                </p>
+                <a href="https://github.com/ananyahs681/flask-voting-app"
+                   target="_blank" rel="noopener noreferrer">
+                    View Repository &rarr;
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>DevOps Practice Assignments</h3>
+                <p>
+                    Practical AWS and DevOps assignments covering
+                    EC2, Apache, Flask deployments, application
+                    routing, and S3 static website hosting.
+                </p>
+                <a href="https://github.com/ananyahs681/DevOps-Practice-Assignments"
+                   target="_blank" rel="noopener noreferrer">
+                    View Repository &rarr;
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Cloud Deployment</h2>
+
+        <div class="deployment">
+            <h3>Hosted on Amazon S3</h3>
+            <p>
+                This portfolio is deployed using Amazon S3
+                Static Website Hosting.
+            </p>
+            <p>Region: Asia Pacific (Mumbai) | ap-south-1</p>
+            <p>Architecture: Static, lightweight and serverless</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+
+        <p>
+            Interested in software development, cloud computing,
+            DevOps, and continuous learning.
+        </p>
+
+        <a class="btn"
+           href="https://github.com/ananyahs681"
+           target="_blank" rel="noopener noreferrer">
+            Connect on GitHub
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ananya H S</p>
+        <p>Built with HTML &amp; CSS | Hosted on AWS S3</p>
+    </footer>
+
+</body>
+</html>
